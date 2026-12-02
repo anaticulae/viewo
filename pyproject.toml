@@ -93,10 +93,14 @@ allowed_tags = [
 ]
 default_bump_level = 2
 
+[tool.setuptools]
+include-package-data = true
+
 [tool.setuptools.packages.find]
 where = [
     ".",
 ]
+namespaces = true
 include = [
     "viewo",
     "viewo.api",
@@ -115,6 +119,13 @@ include = [
 ]
 exclude = [
     "tests*",
+    "viewo,static*",
+    "viewo.templates*",
+]
+
+[tool.setuptools.package-data]
+viewo = [
+    "**/*.*",
 ]
 
 [tool.hoverpower]

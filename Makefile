@@ -5,13 +5,20 @@ CURDIR := $(CURDIR)
 
 NAME = viewo
 IMAGE := $(NAME):$(VERSION)
+IMAGE_NAME_PROD := ghcr.io/anaticulae/$(IMAGE)
 IMAGE_NAME_TEST := ghcr.io/anaticulae/$(IMAGE)-test
 
 docker-build:
 	docker build -t $(IMAGE_NAME_TEST) -f env/test/Dockerfile .
 
+docker-build-prod:
+	docker build -t $(IMAGE_NAME_PROD) -f Dockerfile .
+
 docker-upload:
 	docker push $(IMAGE_NAME_TEST)
+
+docker-upload-prod:
+	docker push $(IMAGE_NAME_PROD)
 
 docker-doctest: docker-decrypt
 	docker run\
@@ -42,6 +49,10 @@ docker-lint: docker-build
 		-v $(CURDIR):/var/workdir \
 		$(IMAGE_NAME_TEST) \
 		"baw lint all"
+
+docker-run-prod: docker-build-prod
+	docker run\
+		$(IMAGE_NAME_PROD)
 
 docker-decrypt: docker-build
 	docker run\
