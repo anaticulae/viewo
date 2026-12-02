@@ -8,7 +8,7 @@ IMAGE := $(NAME):$(VERSION)
 IMAGE_NAME := ghcr.io/anaticulae/$(IMAGE)
 
 docker-build:
-	docker build -t $(IMAGE_NAME) .
+	docker build -t $(IMAGE_NAME) -f env/test/Dockerfile .
 
 docker-upload:
 	docker push $(IMAGE_NAME)
