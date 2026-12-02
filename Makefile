@@ -51,7 +51,8 @@ docker-lint: docker-build
 		"baw lint all"
 
 docker-run-prod: docker-build-prod
-	docker run\
+	docker run \
+		-p 0.0.0.0:8080:8080 \
 		$(IMAGE_NAME_PROD)
 
 docker-decrypt: docker-build

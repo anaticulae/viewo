@@ -29,6 +29,7 @@ WORKDIR /app
 
 COPY pyproject.toml README LICENSE ./
 # Install dependencies
+RUN pip install .[production]
 RUN pip install .
 # Copy app
 COPY viewo/ ./viewo
