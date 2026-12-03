@@ -188,6 +188,8 @@ def payed_client(test_client):  # pylint:disable=W0621
 
 @pytest.fixture
 def docclient(client):  # pylint:disable=W0621
+    if not utilo.exists(tests.MINIMAL):
+        pytest.skip(reason=f'missing: {tests.MINIMAL}')
     result = utilotest.apiupload(client, '/documents', 'file', tests.MINIMAL)
     doc = result['document']
     return client, doc
