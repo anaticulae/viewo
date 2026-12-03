@@ -9,6 +9,8 @@
 
 import utilotest
 
+from selenium.webdriver.common.by import By
+
 FORM = 'form-group'
 
 TODO = [  # H2
@@ -24,16 +26,15 @@ TODO = [  # H2
 ]
 
 
-@utilotest.nightly
 @utilotest.displayed
-def test_navigation(driver, webview):
+def test_navigation(driver, base_url):
     """Ensure that navigation bar works."""
-    driver.get(webview)
+    driver.get(base_url)
     for todo, expected in views():
         # open page
-        driver.find_element_by_link_text(todo).click()
+        driver.find_element(By.LINK_TEXT, todo).click()
         # verify headline
-        headline = driver.find_element_by_tag_name('h2')
+        headline = driver.find_element(By.TAG_NAME, 'h2')
         assert headline.text in expected, headline.text
 
 

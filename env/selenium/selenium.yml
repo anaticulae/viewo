@@ -1,8 +1,10 @@
 ---
 services:
   viewo:
-    image: ghcr.io/anaticulae/viewo:31300f1
     container_name: viewo-test-app
+    build:
+      context: ../../
+      dockerfile: Dockerfile
     ports: [18080:8080]
     healthcheck:
       test:
@@ -24,12 +26,14 @@ services:
       interval: 10s
       timeout: 5s
       retries: 10
-  test:
+  tests:
     container_name: viewo-pytest
-    image: ${IMAGE_NAME_TEST}
-    volumes: [./..:/var/workdir]
+    build:
+      context: ../../
+      dockerfile: env/test/Dockerfile
+    volumes: [./../..:/var/workdir]
     working_dir: /var/workdir
-    command: [baw, test, docs]
+    command: [baw test all -k displayed -n1]
     depends_on:
       viewo:
         condition: service_healthy

@@ -13,7 +13,8 @@ import time
 
 import pytest
 import utilo
-from viewvisitor.fixture import selenium_driver as driver  # pylint:disable=W0611
+from viewvisitor import base_url  # pylint: disable=unused-import
+from viewvisitor import driver  # pylint: disable=unused-import
 
 
 def viewo_start(port):

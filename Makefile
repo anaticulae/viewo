@@ -44,6 +44,11 @@ docker-alltest: docker-decrypt
 		$(IMAGE_NAME_TEST) \
 		"baw test generate && baw test all"
 
+docker-selenium: docker-build
+	docker compose -f env/selenium/selenium.yml up \
+		--abort-on-container-exit \
+		--exit-code-from tests
+
 docker-lint: docker-build
 	docker run\
 		-v $(CURDIR):/var/workdir \

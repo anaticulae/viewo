@@ -7,8 +7,10 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
+from selenium.webdriver.common.by import By
+
 
 def text_inclass(text, class_, driver):
-    components = driver.find_elements_by_class_name(class_)
+    components = driver.find_elements(By.CLASS_NAME, class_)
     selected = [text in item.text for item in components]
     return any(selected)
