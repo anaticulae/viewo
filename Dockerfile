@@ -7,28 +7,46 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-FROM ghcr.io/anaticulae/baw:v1.90.1-python
+FROM python:3.15.2-slim
 
-ENV HOVERPOWER_STORE=/var/workdir/hoverpower/repo
+ENV PYTHONOPTIMIZE=2
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
 
-ENV SHARED_SPACE=/var/tmp/space
-ENV SHARED_TODO=/var/tmp/space/todo
-ENV SHARED_READY=/var/tmp/space/ready
-ENV SHARED_TMP=/var/tmp/space/tmp
+VOLUME ["/data"]
 
-ENV VIEWO_HELPDESK=/var/tmp/helpdesk
+EXPOSE 8080
 
-WORKDIR /var/install
+RUN apt-get update && apt-get install -y \
+    curl \
+ && rm -rf /var/lib/apt/lists/*
 
-COPY pyproject.toml .
+# Worker
+COPY env/prod/entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 
-RUN pip install .[dev]
+WORKDIR /app
+
+COPY pyproject.toml README LICENSE ./
+# Install dependencies
+RUN pip install .[production]
 RUN pip install .
+# Copy app
+COPY viewo/ ./viewo
+RUN pip install . && rm -r /app/viewo
 
-COPY . /var/install
+# Application defaults
+ENV DEV_SERVER_PORT=8080
+ENV DEV_SERVER_URL=0.0.0.0
 
-RUN pip install .
+ENV SHARED_SPACE=/data/shared
+ENV SHARED_TODO=/data/shared/todo
+ENV SHARED_READY=/data/shared/ready
+ENV SHARED_TMP=/data/tmp
 
-WORKDIR /var/workdir
+RUN mkdir -p \
+    ${SHARED_TODO} \
+    ${SHARED_READY} \
+    ${SHARED_TMP}
 
-ENTRYPOINT ["sh", "-c"]
+ENTRYPOINT ["docker-entrypoint.sh"]

@@ -104,6 +104,7 @@ def create_app(config=None) -> flask.Flask:
     4. Register blueprint for routing the user requests
     """
     viewo.config.config_show()
+    configos.makedirs()
     # Flask determines template- and static-folder automatically.
     appi = Application()
     # configure app instance

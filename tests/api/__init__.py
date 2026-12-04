@@ -9,6 +9,8 @@
 
 import http
 
+import pytest
+import utilo
 import utilotest
 
 import tests
@@ -68,6 +70,8 @@ def email_change(
 
 
 def upload_minimal(client):
+    if not utilo.exists(tests.MINIMAL):
+        pytest.skip(reason=f'missing: {tests.MINIMAL}')
     result = utilotest.apiupload(
         client,
         page='/documents',

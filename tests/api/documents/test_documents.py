@@ -9,15 +9,21 @@
 
 import http
 
+import pytest
+import utilo
 import utilotest
 
 import tests
+import tests.api
 
 
 def test_api_documents_overview(client):
+    file = tests.MINIMAL
+    if not utilo.exists(file):
+        pytest.skip(reason=f'missing: {file}')
     result = utilotest.apicall(client, '/documents')
     assert not result['documents']
-    utilotest.apiupload(client, '/documents', 'file', tests.MINIMAL)
+    utilotest.apiupload(client, '/documents', 'file', file)
     result = utilotest.apicall(client, '/documents')
     assert result['documents']
 
@@ -32,7 +38,10 @@ def test_api_document_get_no_resource(client):
 
 
 def test_api_document_get_byid(client):
-    result = utilotest.apiupload(client, '/documents', 'file', tests.MINIMAL)
+    file = tests.MINIMAL
+    if not utilo.exists(file):
+        pytest.skip(reason=f'missing: {file}')
+    result = utilotest.apiupload(client, '/documents', 'file', file)
     tests.api.login(
         client,
         userid=result['userid'],

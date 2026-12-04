@@ -1,4 +1,3 @@
-#!/usr/bin/bash
 # =============================================================================
 # C O P Y R I G H T
 # -----------------------------------------------------------------------------
@@ -8,19 +7,28 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-FILE="env/Production"
-TMP="tmp"
-VIEWO=$(baw info stable)
-DESCRIBE=$(baw info describe)
-TAG="${CAELUM_DOCKER_TEST}/release_view:${DESCRIBE}"
-echo "baw image create --name ${TAG} --dockerfile ${TMP}"
-# insert current viewo version
-sed "s/CURRENT/${VIEWO}/" ${FILE} > ${TMP}
-baw image create --name $TAG --dockerfile ${TMP}
-if [ $? -ne 0 ]
-then
-    echo "could not run docker build: ${FILE}"
-    exit 1
-fi
-# reset dockerfile
-rm ${TMP}
+FROM ghcr.io/anaticulae/baw:v1.90.4-python
+
+ENV HOVERPOWER_STORE=/var/workdir/hoverpower/repo
+
+ENV SHARED_SPACE=/var/tmp/space
+ENV SHARED_TODO=/var/tmp/space/todo
+ENV SHARED_READY=/var/tmp/space/ready
+ENV SHARED_TMP=/var/tmp/space/tmp
+
+ENV VIEWO_HELPDESK=/var/tmp/helpdesk
+
+WORKDIR /var/install
+
+COPY pyproject.toml .
+
+RUN pip install .[dev]
+RUN pip install .
+
+COPY . /var/install
+
+RUN pip install .
+
+WORKDIR /var/workdir
+
+ENTRYPOINT ["sh", "-c"]

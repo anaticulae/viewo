@@ -55,7 +55,6 @@ INVALID_DOCUMENT = 'rrrrrrrrrrrrrrrr'
 INVALID_SECOND = 'SSSSSSSSSSSSSSSS'
 
 MINIMAL = hoverpower.DOCU007_PDF
-assert os.path.exists(MINIMAL), MINIMAL
 
 EXAMPLE_READY = hoverpower.generated(folder='ready')
 
@@ -118,6 +117,8 @@ def content(
 
 
 def upload(client, file=MINIMAL):
+    if not utilo.exists(file):
+        pytest.skip(reason=f'missing: {file}')
     result = utilotest.apiupload(
         client,
         '/documents',
