@@ -22,31 +22,31 @@ docker-upload-prod:
 
 docker-doctest: docker-decrypt
 	docker run\
-		-v $(CURDIR):/var/workdir \
+		-v $(CURDIR):/workspace \
 		$(IMAGE_NAME_TEST) \
 		"baw test docs"
 
 docker-fasttest: docker-decrypt
 	docker run\
-		-v $(CURDIR):/var/workdir \
+		-v $(CURDIR):/workspace \
 		$(IMAGE_NAME_TEST) \
 		"baw test fast"
 
 docker-longtest: docker-decrypt
 	docker run\
-		-v $(CURDIR):/var/workdir \
+		-v $(CURDIR):/workspace \
 		$(IMAGE_NAME_TEST) \
 		"baw test generate && baw test long"
 
 docker-alltest: docker-decrypt
 	docker run\
-		-v $(CURDIR):/var/workdir \
+		-v $(CURDIR):/workspace \
 		$(IMAGE_NAME_TEST) \
 		"baw test generate && baw test all"
 
 docker-lint: docker-build
 	docker run\
-		-v $(CURDIR):/var/workdir \
+		-v $(CURDIR):/workspace \
 		$(IMAGE_NAME_TEST) \
 		"baw lint all"
 
@@ -57,8 +57,8 @@ docker-run-prod: docker-build-prod
 
 docker-decrypt: docker-build
 	docker run\
-		-v $(CURDIR):/var/workdir \
-		-e HOVERPOWER_STORE=/var/workdir/hoverpower/repo \
+		-v $(CURDIR):/workspace \
+		-e HOVERPOWER_STORE=/workspace/hoverpower/repo \
 		-e HOVERPOWER_SECRET \
 		$(IMAGE_NAME_TEST) \
 		"powerdownload && powerdecrypt"
@@ -68,7 +68,7 @@ docker-release: docker-build
 		echo "Current commit is already tagged. Skipping release."; \
 	else \
 		docker run \
-			-v $(CURDIR):/var/workdir \
+			-v $(CURDIR):/workspace \
 			-e GH_TOKEN \
 			$(IMAGE_NAME_TEST) \
 			"baw release --no_test --no_linter"; \
