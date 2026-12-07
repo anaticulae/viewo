@@ -21,42 +21,49 @@ docker-upload-prod:
 	docker push $(IMAGE_NAME_PROD)
 
 docker-doctest: docker-decrypt
-	docker run\
+	docker run \
+		--rm \
 		-v $(CURDIR):/workspace \
 		$(IMAGE_NAME_TEST) \
 		"baw test docs"
 
 docker-fasttest: docker-decrypt
-	docker run\
+	docker run \
+		--rm \
 		-v $(CURDIR):/workspace \
 		$(IMAGE_NAME_TEST) \
 		"baw test fast"
 
 docker-longtest: docker-decrypt
-	docker run\
+	docker run \
+		--rm \
 		-v $(CURDIR):/workspace \
 		$(IMAGE_NAME_TEST) \
 		"baw test generate && baw test long"
 
 docker-alltest: docker-decrypt
-	docker run\
+	docker run \
+		--rm \
 		-v $(CURDIR):/workspace \
 		$(IMAGE_NAME_TEST) \
 		"baw test generate && baw test all"
 
 docker-lint: docker-build
-	docker run\
+	docker run \
+		--rm \
 		-v $(CURDIR):/workspace \
 		$(IMAGE_NAME_TEST) \
 		"baw lint all"
 
 docker-run-prod: docker-build-prod
 	docker run \
+		--rm \
 		-p 0.0.0.0:8080:8080 \
 		$(IMAGE_NAME_PROD)
 
 docker-decrypt: docker-build
-	docker run\
+	docker run \
+		--rm \
 		-v $(CURDIR):/workspace \
 		-e HOVERPOWER_STORE=/workspace/hoverpower/repo \
 		-e HOVERPOWER_SECRET \
@@ -68,6 +75,7 @@ docker-release: docker-build
 		echo "Current commit is already tagged. Skipping release."; \
 	else \
 		docker run \
+			--rm \
 			-v $(CURDIR):/workspace \
 			-e GH_TOKEN \
 			$(IMAGE_NAME_TEST) \
