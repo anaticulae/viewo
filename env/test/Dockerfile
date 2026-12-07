@@ -20,7 +20,7 @@ ENV VIEWO_HELPDESK=/var/tmp/helpdesk
 
 WORKDIR /var/install
 
-COPY pyproject.toml .
+COPY pyproject.toml README LICENSE .
 
 RUN pip install .[dev]
 RUN pip install .
