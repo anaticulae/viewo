@@ -19,13 +19,25 @@ def main():
     # setup logging
     utilo.level_setup(level=config.verbose)
     app = create_app()
-    # run app
-    app.run(
-        host=config.host,
-        port=config.port,
-        debug=config.debug,
+    if config.debug:
+        # run app
+        app.run(
+            host=config.host,
+            port=config.port,
+            debug=config.debug,
+        )
+        return
+    utilo.run(
+        LIVE,
+        verbose=True,
+        live=True,
     )
 
+
+LIVE = ('gunicorn '
+        '--bind 0.0.0.0:8080 '
+        '--workers 1 '
+        '"viewo.app:create_app()"')
 
 Config = collections.namedtuple(
     'Config',
