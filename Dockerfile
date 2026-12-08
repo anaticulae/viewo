@@ -9,44 +9,57 @@
 
 FROM python:3.15.2-slim
 
-ENV PYTHONOPTIMIZE=2
-ENV PYTHONUNBUFFERED=1
-ENV PYTHONDONTWRITEBYTECODE=1
+# Python runtime configuration
+ENV PYTHONOPTIMIZE=2 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_NO_CACHE_DIR=1
 
+# Application defaults
+ENV DEV_SERVER_PORT=8080 \
+    DEV_SERVER_URL=0.0.0.0 \
+    SHARED_SPACE=/data/shared \
+    SHARED_TODO=/data/shared/todo \
+    SHARED_READY=/data/shared/ready \
+    SHARED_TMP=/data/tmp
+
+WORKDIR /app
+
+# System dependencies and application user
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --system app \
+    && useradd --system --gid app --home-dir /app app
+
+# Install production dependencies
+COPY pyproject.toml README LICENSE ./
+RUN pip install ".[production]"
+
+# Copy and install application
+COPY viewo/ ./viewo
+RUN pip install . \
+    && writers --build \
+    && rm -rf /app/viewo
+
+# Entrypoint
+COPY --chmod=755 env/prod/entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+
+# Create application directories and assign ownership
+RUN mkdir -p \
+        "${SHARED_TODO}" \
+        "${SHARED_READY}" \
+        "${SHARED_TMP}" \
+    && chown -R app:app /app /data
+
+# Container configuration
 VOLUME ["/data"]
 
 EXPOSE 8080
 
-RUN apt-get update && apt-get install -y \
-    curl \
- && rm -rf /var/lib/apt/lists/*
-
-# Worker
-COPY env/prod/entrypoint.sh /usr/local/bin/docker-entrypoint.sh
-RUN chmod +x /usr/local/bin/docker-entrypoint.sh
-
-WORKDIR /app
-
-COPY pyproject.toml README LICENSE ./
-# Install dependencies
-RUN pip install .[production]
-RUN pip install .
-# Copy app
-COPY viewo/ ./viewo
-RUN pip install . && rm -r /app/viewo
-
-# Application defaults
-ENV DEV_SERVER_PORT=8080
-ENV DEV_SERVER_URL=0.0.0.0
-
-ENV SHARED_SPACE=/data/shared
-ENV SHARED_TODO=/data/shared/todo
-ENV SHARED_READY=/data/shared/ready
-ENV SHARED_TMP=/data/tmp
-
-RUN mkdir -p \
-    ${SHARED_TODO} \
-    ${SHARED_READY} \
-    ${SHARED_TMP}
+# Run as non-root
+USER app
 
 ENTRYPOINT ["docker-entrypoint.sh"]
