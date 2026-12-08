@@ -26,35 +26,39 @@ ENV DEV_SERVER_PORT=8080 \
 
 WORKDIR /app
 
-# System dependencies
+# System dependencies and application user
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         curl \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --system app \
+    && useradd --system --gid app --home-dir /app app
 
-# Install application dependencies
+# Install production dependencies
 COPY pyproject.toml README LICENSE ./
+RUN pip install ".[production]"
 
-RUN pip install --no-cache-dir ".[production]"
-
-# Copy application source
+# Copy and install application
 COPY viewo/ ./viewo
-
-# Install application and remove source files
-RUN pip install --no-cache-dir . \
+RUN pip install . \
     && rm -rf /app/viewo
 
 # Entrypoint
 COPY --chmod=755 env/prod/entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 
-# Persistent and temporary directories
+# Create application directories and assign ownership
 RUN mkdir -p \
-    "${SHARED_TODO}" \
-    "${SHARED_READY}" \
-    "${SHARED_TMP}"
+        "${SHARED_TODO}" \
+        "${SHARED_READY}" \
+        "${SHARED_TMP}" \
+    && chown -R app:app /app /data
 
+# Container configuration
 VOLUME ["/data"]
 
 EXPOSE 8080
+
+# Run as non-root
+USER app
 
 ENTRYPOINT ["docker-entrypoint.sh"]
