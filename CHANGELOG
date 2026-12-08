@@ -1,6 +1,61 @@
 # CHANGELOG
 
 
+## v2.31.2 (2026-12-08)
+
+### Chores
+
+- **docker**: Add ignore
+  ([`9f8c817`](https://github.com/anaticulae/viewo/commit/9f8c817eae3f0b5766fd8846ba9ed8f5049e7be5))
+
+- **docker**: Add missing license
+  ([`150f564`](https://github.com/anaticulae/viewo/commit/150f564b9c35b31bff2406c472eb5705d4ce0d1c))
+
+- **docker**: Add separate test image
+  ([`ef63bfc`](https://github.com/anaticulae/viewo/commit/ef63bfcdef08e614b040b52b312870973ff8b3ff))
+
+- **docker**: Upgrade base image
+  ([`dca8fc7`](https://github.com/anaticulae/viewo/commit/dca8fc7b206444c810f62dd188b890c36dadbda2))
+
+- **docker**: Use new workspace
+  ([`c96308e`](https://github.com/anaticulae/viewo/commit/c96308ea318d4be4f0c39252f5677d28c6f933fb))
+
+- **env**: Add script to setup data directories
+  ([`ee258fa`](https://github.com/anaticulae/viewo/commit/ee258fa322d360061167475438b5949233412387))
+
+- **make**: Adjust var name
+  ([`1775cd4`](https://github.com/anaticulae/viewo/commit/1775cd404d3c6dcf7c3fed670c6216d04b2bf3ff))
+
+- **make**: Create production image
+  ([`7449eff`](https://github.com/anaticulae/viewo/commit/7449eff06e9ced5eef0303fd1a14b9e1bb6ee3a9))
+
+- **make**: Remove container after execution
+  ([`03a5754`](https://github.com/anaticulae/viewo/commit/03a5754419e283fe956f85511f05fde5df0f2ee1))
+
+- **make**: Remove outdated file
+  ([`021740c`](https://github.com/anaticulae/viewo/commit/021740c1a6806c1007d9dda3ecc584fffe02f3da))
+
+- **pyproject**: Add missing LICENSE file
+  ([`da0af5f`](https://github.com/anaticulae/viewo/commit/da0af5f497187760b5224f34428507e1d6297e52))
+
+- **pyproject**: Use gunicorn as production server
+  ([`c37ef95`](https://github.com/anaticulae/viewo/commit/c37ef9538b287303edc1fff889a6b358125088c6))
+
+- **requirements**: Upgrade pyproject.toml
+  ([`a28b8bd`](https://github.com/anaticulae/viewo/commit/a28b8bdc284694e0395507ab02dfef09a981b9b7))
+
+- **requirements**: Upgrade pyproject.toml
+  ([`01c845b`](https://github.com/anaticulae/viewo/commit/01c845b2cd23034a9d87227ed760b26a9a15d3bb))
+
+- **setup**: Move file
+  ([`7a411ce`](https://github.com/anaticulae/viewo/commit/7a411ce162ebc6a6753c26770536953f7dadcba0))
+
+### Testing
+
+- **all**: Skip if resources are not downloaded
+  ([`98803ad`](https://github.com/anaticulae/viewo/commit/98803ad1650cc04178ffd8910dd5085e61ab0853))
+
+
 ## v2.31.1 (2026-11-10)
 
 ### Chores
