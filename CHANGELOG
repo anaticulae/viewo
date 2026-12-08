@@ -1,6 +1,23 @@
 # CHANGELOG
 
 
+## v2.31.3 (2026-12-08)
+
+### Chores
+
+- **docker**: Add app user with lower privileges
+  ([`cd051bf`](https://github.com/anaticulae/viewo/commit/cd051bf7be0270e0f6fe9ea6f4733c6171ac8292))
+
+- **docker**: Allow coping entry point
+  ([`0993b7e`](https://github.com/anaticulae/viewo/commit/0993b7ec538ff3abbde742a4dc1daa798ca59299))
+
+- **docker**: Generate docs while installation to avoid write conflicts
+  ([`ca71ea2`](https://github.com/anaticulae/viewo/commit/ca71ea222f77d7b7c7d76bb352ed0c24998953a4))
+
+- **docker**: Improve production image
+  ([`f27a8c7`](https://github.com/anaticulae/viewo/commit/f27a8c7e5935b2d7919e6399edfc6bfa9274756e))
+
+
 ## v2.31.2 (2026-12-08)
 
 ### Chores
