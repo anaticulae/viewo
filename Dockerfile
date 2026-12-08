@@ -41,6 +41,7 @@ RUN pip install ".[production]"
 # Copy and install application
 COPY viewo/ ./viewo
 RUN pip install . \
+    && writers --build \
     && rm -rf /app/viewo
 
 # Entrypoint
