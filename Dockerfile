@@ -9,44 +9,52 @@
 
 FROM python:3.15.2-slim
 
-ENV PYTHONOPTIMIZE=2
-ENV PYTHONUNBUFFERED=1
-ENV PYTHONDONTWRITEBYTECODE=1
+# Python runtime configuration
+ENV PYTHONOPTIMIZE=2 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_NO_CACHE_DIR=1
+
+# Application defaults
+ENV DEV_SERVER_PORT=8080 \
+    DEV_SERVER_URL=0.0.0.0 \
+    SHARED_SPACE=/data/shared \
+    SHARED_TODO=/data/shared/todo \
+    SHARED_READY=/data/shared/ready \
+    SHARED_TMP=/data/tmp
+
+WORKDIR /app
+
+# System dependencies
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install application dependencies
+COPY pyproject.toml README LICENSE ./
+
+RUN pip install --no-cache-dir ".[production]"
+
+# Copy application source
+COPY viewo/ ./viewo
+
+# Install application and remove source files
+RUN pip install --no-cache-dir . \
+    && rm -rf /app/viewo
+
+# Entrypoint
+COPY --chmod=755 env/prod/entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+
+# Persistent and temporary directories
+RUN mkdir -p \
+    "${SHARED_TODO}" \
+    "${SHARED_READY}" \
+    "${SHARED_TMP}"
 
 VOLUME ["/data"]
 
 EXPOSE 8080
-
-RUN apt-get update && apt-get install -y \
-    curl \
- && rm -rf /var/lib/apt/lists/*
-
-# Worker
-COPY env/prod/entrypoint.sh /usr/local/bin/docker-entrypoint.sh
-RUN chmod +x /usr/local/bin/docker-entrypoint.sh
-
-WORKDIR /app
-
-COPY pyproject.toml README LICENSE ./
-# Install dependencies
-RUN pip install .[production]
-RUN pip install .
-# Copy app
-COPY viewo/ ./viewo
-RUN pip install . && rm -r /app/viewo
-
-# Application defaults
-ENV DEV_SERVER_PORT=8080
-ENV DEV_SERVER_URL=0.0.0.0
-
-ENV SHARED_SPACE=/data/shared
-ENV SHARED_TODO=/data/shared/todo
-ENV SHARED_READY=/data/shared/ready
-ENV SHARED_TMP=/data/tmp
-
-RUN mkdir -p \
-    ${SHARED_TODO} \
-    ${SHARED_READY} \
-    ${SHARED_TMP}
 
 ENTRYPOINT ["docker-entrypoint.sh"]
