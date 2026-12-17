@@ -7,7 +7,7 @@
 # be prosecuted under federal law. Its content is company confidential.
 # =============================================================================
 
-FROM python:3.15.2-slim
+FROM python:3.15.3-slim
 
 # Python runtime configuration
 ENV PYTHONOPTIMIZE=2 \
