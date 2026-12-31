@@ -62,13 +62,7 @@ def config_show():
 
 
 def writing() -> str:
-    """Return path to generated `writers club` content.
-
-    If content is not generated, run writer generator.
-    """
+    """Return path to generated `writers club` content."""
     result = writers.build()
-    if not os.path.exists(result):
-        completed = writers.generate()
-        assert completed == utilo.SUCCESS
     assert os.path.exists(result), str(result)
     return result
