@@ -27,6 +27,8 @@ def main():
             debug=config.debug,
         )
         return
+    if not utilo.hasprog('gunicorn'):
+        utilo.exitx('install gunicorn viewo[production]')
     utilo.run(
         LIVE,
         verbose=True,
