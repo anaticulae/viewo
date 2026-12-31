@@ -1,6 +1,25 @@
 # CHANGELOG
 
 
+## v2.31.4 (2026-12-31)
+
+### Bug Fixes
+
+- **cli**: Ensure that gunicorn is installed
+  ([`d9b7494`](https://github.com/anaticulae/viewo/commit/d9b7494c42d666f50637cc2a6d567ec5bfd4c17f))
+
+- **config**: Adjust writing path after integrating content into package
+  ([`0a9c551`](https://github.com/anaticulae/viewo/commit/0a9c551e30cf30ed9ff4047b8476afd7def8e63d))
+
+### Chores
+
+- **github**: Upgrade recipes
+  ([`4fd56ae`](https://github.com/anaticulae/viewo/commit/4fd56aefbd742683ce377fa5331df9d19f171375))
+
+- **requirements**: Upgrade pyproject.toml
+  ([`fc353ac`](https://github.com/anaticulae/viewo/commit/fc353aca731a801cc6d7c91a57cf59f7c24a5711))
+
+
 ## v2.31.3 (2026-12-08)
 
 ### Chores
